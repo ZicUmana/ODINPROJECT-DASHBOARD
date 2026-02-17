@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | modern layout</title>
+    <!-- Font Awesome 6 (free) for subtle icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        /* main dashboard grid: sidebar | main content */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            max-width: 1440px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            height: 95vh;            /* fixed height for comfortable view, scroll inside if needed */
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .sidebar {
+            background-color: #0b1120;   /* deep navy */
+            color: #d1d5db;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            overflow-y: auto;
+        }
+
+        .sidebar .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar .logo-area i {
+            font-size: 2.2rem;
+            color: #38bdf8;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .nav-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            font-weight: 500;
+            cursor: default;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.3rem;
+            color: #8193b2;
+        }
+
+        .nav-item:hover {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        .nav-item:hover i {
+            color: #38bdf8;
+        }
+
+        /* small spacer hint (like subtle separation) */
+        .nav-divider {
+            height: 1px;
+            background-color: #334155;
+            margin: 8px 0;
+        }
+
+        /* ---------- MAIN CONTENT (right side) ---------- */
+        .main-content {
+            background-color: #f1f5f9;
+            display: grid;
+            grid-template-columns: 1fr 300px;  /* projects | right panel */
+            gap: 1.8rem;
+            padding: 2rem 1.8rem;
+            overflow-y: auto;
+        }
+
+        /* ---------- PROJECTS SECTION (left column) ---------- */
+        .projects-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .projects-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 1.8rem 1.5rem 1.8rem 1.8rem;
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.08);
+            border-left: 8px solid #fbbf24;   /* warm accent stripe */
+            transition: transform 0.15s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 25px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .project-card p {
+            color: #475569;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* subtle card footer with icon placeholders (optional) */
+        .card-icons {
+            margin-top: 1.2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.2rem;
+            color: #94a3b8;
+        }
+
+        .card-icons i {
+            font-size: 1.3rem;
+            cursor: default;
+        }
+
+        /* ---------- RIGHT PANEL (announcements + trending) ---------- */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .panel-block {
+            background-color: white;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.06);
+        }
+
+        .panel-block h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 1.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* announcements list */
+        .announcement-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e9eef3;
+        }
+
+        .announcement-item:first-child {
+            padding-top: 0;
+        }
+
+        .announcement-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .announcement-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .announcement-item p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* trending list */
+        .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f4f9;
+        }
+
+        .trending-item:first-child {
+            padding-top: 0;
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* placeholder avatar (colored circle with initial) */
+        .trending-avatar {
+            width: 42px;
+            height: 42px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            flex-shrink: 0;
+            background: linear-gradient(145deg, #b8c5d6, #d6e0eb);
+        }
+
+        .trending-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trending-info .handle {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.98rem;
+        }
+
+        .trending-info .project-name {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* tiny extras: consistent spacing */
+        .attribution {
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-align: right;
+        }
+
+        /* scrollbar for main (optional) */
+        .main-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .main-content::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        .main-content::-webkit-scrollbar-thumb {
+            background: #a0b3cc;
+            border-radius: 12px;
+        }
+
+        /* responsive tweak: if screen smaller, switch main to one column */
+        @media (max-width: 1000px) {
+            .dashboard {
+                grid-template-columns: 220px 1fr;
+            }
+        }
+        @media (max-width: 800px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- SIDEBAR (navigation) -->
+    <aside class="sidebar">
+        <div class="logo-area">
+            <i class="fas fa-th-large"></i>
+            <span>Dashboard</span>
+        </div>
+
+        <nav>
+            <!-- primary navigation -->
+            <div class="nav-section">
+                <div class="nav-item"><i class="fas fa-home"></i> Home</div>
+                <div class="nav-item"><i class="fas fa-user-circle"></i> Profile</div>
+                <div class="nav-item"><i class="fas fa-envelope"></i> Messages</div>
+                <div class="nav-item"><i class="fas fa-clock"></i> History</div>
+                <div class="nav-item"><i class="fas fa-list-check"></i> Tasks</div>
+                <div class="nav-item"><i class="fas fa-users"></i> Communities</div>
+            </div>
+
+            <div class="nav-divider"></div>
+
+            <!-- secondary navigation -->
+            <div class="nav-section">
+                <div class="nav-item"><i class="fas fa-gear"></i> Settings</div>
+                <div class="nav-item"><i class="fas fa-question-circle"></i> Support</div>
+                <div class="nav-item"><i class="fas fa-shield"></i> Privacy</div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT (right side) with two inner columns -->
+    <main class="main-content">
+        <!-- LEFT: PROJECTS SECTION -->
+        <section class="projects-section">
+            <h2>Your Projects</h2>
+            <div class="card-grid">
+                <!-- Super Cool Project -->
+                <div class="project-card">
+                    <h3>Super Cool Project</h3>
+                    <p>Sed tempus ut lacus ut scelerisque. Suspendisse sollicitudin nibh erat, id facilisis felis accumsan nec.</p>
+                    <div class="card-icons">
+                        <i class="far fa-star"></i>
+                        <i class="far fa-eye"></i>
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                </div>
+                <!-- Impossible App -->
+                <div class="project-card">
+                    <h3>Impossible App</h3>
+                    <p>In hac habitasse platea dictumst. Vivamus dictum rutrum arcu, a placerat velit sagittis id.</p>
+                    <div class="card-icons">
+                        <i class="far fa-star"></i>
+                        <i class="far fa-eye"></i>
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                </div>
+                <!-- Ad Blocker -->
+                <div class="project-card">
+                    <h3>Ad Blocker</h3>
+                    <p>Quisque eget rutrum nisl. Nam augue justo, cursus vitae metus vel, pharetra hendrerit felis. Aliquam sed malesuada eros.</p>
+                    <div class="card-icons">
+                        <i class="far fa-star"></i>
+                        <i class="far fa-eye"></i>
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                </div>
+                <!-- Less Cool Project -->
+                <div class="project-card">
+                    <h3>Less Cool Project</h3>
+                    <p>Nullam condimentum ipsum ut lectus vehicula consectetur. Quisque sed dolor tincidunt, consectetur sapien et, facilisis dolor. Duis sem purus, dignissim ut sapien in, varius pellentesque lacus.</p>
+                    <div class="card-icons">
+                        <i class="far fa-star"></i>
+                        <i class="far fa-eye"></i>
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                </div>
+                <!-- Easy Peasy App -->
+                <div class="project-card">
+                    <h3>Easy Peasy App</h3>
+                    <p>Etiam cursus eros ac efficitur fringilla. Vestibulum dignissim urna eget accumsan aliquam. Curabitur dignissim nisi in tortor commodo, ac bibendum magna tincidunt.</p>
+                    <div class="card-icons">
+                        <i class="far fa-star"></i>
+                        <i class="far fa-eye"></i>
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                </div>
+                <!-- Money Maker -->
+                <div class="project-card">
+                    <h3>Money Maker</h3>
+                    <p>Praesent convallis, libero quis congue elementum, nunc ante faucibus sapien, ac scelerisque tortor purus sit amet ex. Pellentesque mollis nec sem vel aliquam.</p>
+                    <div class="card-icons">
+                        <i class="far fa-star"></i>
+                        <i class="far fa-eye"></i>
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: ANNOUNCEMENTS + TRENDING -->
+        <aside class="right-panel">
+            <!-- Announcements block -->
+            <div class="panel-block">
+                <h3>Announcements</h3>
+                <div class="announcement-item">
+                    <h4>Site Maintenance</h4>
+                    <p>Vestibulum condimentum tellus lacus, in accumsan elit maximus ac. Donec hendrerit sodales congue...</p>
+                </div>
+                <div class="announcement-item">
+                    <h4>Community Share Day</h4>
+                    <p>Nam vel lectus tincidunt, rutrum nulla eu, ornare libero. Aliquam dictum accusam porttitor...</p>
+                </div>
+                <div class="announcement-item">
+                    <h4>Updated Privacy Policy</h4>
+                    <p>Phasellus efficitur nisi eget elit consectetur, eget condimentum ante auctor. Cras fringilla sagittis sem in mattis...</p>
+                </div>
+            </div>
+
+            <!-- Trending block -->
+            <div class="panel-block">
+                <h3>Trending</h3>
+                <!-- @tegan -->
+                <div class="trending-item">
+                    <div class="trending-avatar">T</div>
+                    <div class="trending-info">
+                        <span class="handle">@tegan</span>
+                        <span class="project-name">World Peace Builder</span>
+                    </div>
+                </div>
+                <!-- @morgan -->
+                <div class="trending-item">
+                    <div class="trending-avatar">M</div>
+                    <div class="trending-info">
+                        <span class="handle">@morgan</span>
+                        <span class="project-name">Super Cool Project</span>
+                    </div>
+                </div>
+                <!-- @kendall -->
+                <div class="trending-item">
+                    <div class="trending-avatar">K</div>
+                    <div class="trending-info">
+                        <span class="handle">@kendall</span>
+                        <span class="project-name">Life Changing App</span>
+                    </div>
+                </div>
+                <!-- @alex -->
+                <div class="trending-item">
+                    <div class="trending-avatar">A</div>
+                    <div class="trending-info">
+                        <span class="handle">@alex</span>
+                        <span class="project-name">No Traffic Maker</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+</div>
+<!-- tiny extra note (not part of design, just for completeness) -->
+</body>
+</html>
